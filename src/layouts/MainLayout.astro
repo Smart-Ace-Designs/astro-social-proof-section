@@ -3,11 +3,21 @@ import "@/styles/global.css";
 import { ClientRouter } from "astro:transitions";
 import { Font } from "astro:assets";
 
+import topMobile from "@/assets/bg-pattern-top-mobile.svg";
+import bottomMobile from "@/assets/bg-pattern-bottom-mobile.svg";
+import topDesktop from "@/assets/bg-pattern-top-desktop.svg";
+import bottomDesktop from "@/assets/bg-pattern-bottom-desktop.svg";
+
 interface Props {
   title?: string;
   description?: string;
 }
 const { title = "Astro", description = "An Astro website." } = Astro.props;
+
+const bgTopMobile = `url(${topMobile.src})`;
+const bgBottomMobile = `url(${bottomMobile.src})`;
+const bgTopDesktop = `url(${topDesktop.src})`;
+const bgBottomDesktop = `url(${bottomDesktop.src})`;
 ---
 
 <html lang="en">
@@ -27,7 +37,27 @@ const { title = "Astro", description = "An Astro website." } = Astro.props;
     <Font cssVariable="--font-league-spartan" preload />
     <ClientRouter />
   </head>
-  <body class="text-theme-base">
+  <body class="min-h-dvh text-theme-base">
     <slot />
   </body>
 </html>
+
+<style define:vars={{ bgTopMobile, bgBottomMobile, bgTopDesktop, bgBottomDesktop }}>
+  body {
+    background-image: var(--bgTopMobile), var(--bgBottomMobile);
+    background-position:
+      top left,
+      bottom right;
+    background-repeat: no-repeat;
+    background-size:
+      auto,
+      100% auto;
+  }
+
+  @media (min-width: 540px) {
+    body {
+      background-image: var(--bgTopDesktop), var(--bgBottomDesktop);
+      background-size: auto;
+    }
+  }
+</style>
