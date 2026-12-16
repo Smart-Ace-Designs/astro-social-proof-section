@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-league-spartan);
+}
+
+@theme {
+  /* Primary */
+  --color-theme-very-dark-magenta: hsl(300, 43%, 22%);
+  --color-theme-soft-pink: hsl(333, 80%, 67%);
+
+  /* Neutral */
+  --color-theme-dark-grayish-magenta: hsl(303, 10%, 53%);
+  --color-theme-light-grayish-magenta: hsl(300, 24%, 96%);
+  --color-theme-white: hsl(0, 0%, 100%);
+
+  --text-theme-base: 0.9375rem;
+}
