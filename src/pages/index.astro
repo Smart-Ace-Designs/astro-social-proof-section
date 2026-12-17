@@ -32,7 +32,7 @@ import testimonials from "@/data/testimonials";
       {
         testimonials.map((item) => (
           <div>
-            <img src={item.avatar} alt={item.name} />
+            <img src={`${import.meta.env.BASE_URL}${item.avatar}`} alt={item.name} />
             <h2>{item.name}</h2>
             <p>{item.status}</p>
             <p>"{item.response}"</p>
