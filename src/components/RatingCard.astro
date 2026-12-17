@@ -1,11 +1,14 @@
 ---
 import Star from "@/assets/icon-star.svg";
 
+import type { Rating } from "@/data/ratings";
+
 interface Props {
-  stars: number;
-  source: string;
+  rating: Rating;
 }
-const { stars, source } = Astro.props;
+const {
+  rating: { stars, source },
+} = Astro.props;
 ---
 
 <article class="rounded-md bg-theme-light-grayish-magenta pt-3.5 pb-2.5">

@@ -2,6 +2,7 @@
 import MainLayout from "@/layouts/MainLayout.astro";
 import RatingCard from "@/components/RatingCard.astro";
 
+import ratings from "@/data/ratings";
 import testimonials from "@/data/testimonials";
 ---
 
@@ -24,20 +25,20 @@ import testimonials from "@/data/testimonials";
     </p>
 
     <section class="space-y-4" aria-label="Ratings">
-      <RatingCard stars={5} source="Reviews" />
-      <RatingCard stars={5} source="Report Guru" />
-      <RatingCard stars={5} source="BestTech" />
+      {ratings.map((item) => <RatingCard rating={item} />)}
     </section>
 
-    {
-      testimonials.map((item) => (
-        <div>
-          <img src={item.avatar} alt={item.name} />
-          <h2>{item.name}</h2>
-          <p>{item.status}</p>
-          <p>"{item.response}"</p>
-        </div>
-      ))
-    }
+    <section aria-label="Testimonials">
+      {
+        testimonials.map((item) => (
+          <div>
+            <img src={item.avatar} alt={item.name} />
+            <h2>{item.name}</h2>
+            <p>{item.status}</p>
+            <p>"{item.response}"</p>
+          </div>
+        ))
+      }
+    </section>
   </main>
 </MainLayout>
