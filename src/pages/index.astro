@@ -1,5 +1,6 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
+import RatingCard from "@/components/RatingCard.astro";
 
 import testimonials from "@/data/testimonials";
 ---
@@ -16,15 +17,17 @@ import testimonials from "@/data/testimonials";
     </h1>
 
     <p
-      class="mb-10 text-[1.1875rem] leading-6 font-medium tracking-[-1px] text-theme-dark-grayish-magenta"
+      class="mb-10 text-[1.1875rem] leading-6.25 font-medium tracking-[-1px] text-theme-dark-grayish-magenta"
     >
       We only provide great products combined with excellent customer service. See what our
       satisfied customers are saying about our services.
     </p>
 
-    <div>Rated 5 Stars in Reviews</div>
-    <div>Rated 5 Stars in Report Guru</div>
-    <div>Rated 5 Stars in BestTech</div>
+    <section class="space-y-4" aria-label="Ratings">
+      <RatingCard stars={5} source="Reviews" />
+      <RatingCard stars={5} source="Report Guru" />
+      <RatingCard stars={5} source="BestTech" />
+    </section>
 
     {
       testimonials.map((item) => (

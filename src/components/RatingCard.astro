@@ -1,0 +1,18 @@
+---
+import Star from "@/assets/icon-star.svg";
+
+interface Props {
+  stars: number;
+  source: string;
+}
+const { stars, source } = Astro.props;
+---
+
+<article class="rounded-md bg-theme-light-grayish-magenta pt-3.5 pb-2.5">
+  <div class="mb-2.75 flex items-center justify-center gap-x-1.75">
+    {Array.from({ length: stars }).map(() => <Star />)}
+  </div>
+  <p class="text-[1.0625rem] font-bold text-theme-very-dark-magenta">
+    Rated {stars} stars in {source}
+  </p>
+</article>
