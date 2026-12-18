@@ -6,15 +6,15 @@ export interface Rating {
 const ratings: Rating[] = [
   {
     stars: 5,
-    source: "Verified Buyer",
+    source: "Reviews",
   },
   {
     stars: 5,
-    source: "Verified Buyer",
+    source: "Report Guru",
   },
   {
     stars: 5,
-    source: "Verified Buyer",
+    source: "BestTech",
   },
 ];
 

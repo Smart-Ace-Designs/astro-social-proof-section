@@ -4,8 +4,8 @@ import TestimonialCard from "@/components/TestimonialCard.astro";
 import testimonials from "@/data/testimonials";
 ---
 
-<section aria-label="Testimonials">
-  <ul class="grid grid-cols-1 gap-y-4">
+<section aria-label="Testimonials" class="md:col-span-2">
+  <ul class="grid grid-cols-1 gap-4 md:grid-cols-3">
     {
       testimonials.map((item) => (
         <li>

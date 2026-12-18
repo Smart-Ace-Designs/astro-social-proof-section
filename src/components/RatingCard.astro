@@ -11,8 +11,10 @@ const {
 } = Astro.props;
 ---
 
-<article class="rounded-md bg-theme-light-grayish-magenta pt-3.5 pb-2.5">
-  <div class="mb-2.75 flex items-center justify-center gap-x-1.75">
+<article
+  class="md:justify-left flex flex-col gap-y-2.75 rounded-md bg-theme-light-grayish-magenta pt-3.5 pb-2.5 md:items-center md:gap-x-9 md:px-8 lg:flex-row"
+>
+  <div class="flex items-center justify-center gap-x-1.75 md:items-start">
     {Array.from({ length: stars }).map(() => <Star />)}
   </div>
   <p class="text-[1.0625rem] font-bold text-theme-very-dark-magenta">
