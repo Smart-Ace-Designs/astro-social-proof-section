@@ -7,7 +7,7 @@ const staggerClasses = ["lg:self-start", "lg:self-center", "lg:self-end"];
 ---
 
 <section aria-label="Ratings" class="mb-13 text-center">
-  <ul class="flex h-full flex-col gap-y-1 md:justify-center md:gap-y-4">
+  <ul class="flex h-full flex-col gap-y-4 md:justify-center">
     {
       ratings.map((item, index) => (
         <li class:list={["w-full lg:w-4/5", staggerClasses[index % staggerClasses.length]]}>

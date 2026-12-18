@@ -9,7 +9,9 @@ const {
 } = Astro.props;
 ---
 
-<article class="rounded-md bg-theme-very-dark-magenta px-7 pt-9 pb-7 text-theme-white">
+<article
+  class="rounded-lg bg-theme-very-dark-magenta px-7 pt-9 pb-7 text-theme-white lg:px-8.5 lg:pt-11 lg:pb-9"
+>
   <div class="mb-6 flex items-center gap-x-6">
     <img src={`${import.meta.env.BASE_URL}${avatar}`} alt={name} class="size-10 rounded-full" />
     <div>
@@ -17,5 +19,5 @@ const {
       <p class="leading-5 text-theme-soft-pink">{status}</p>
     </div>
   </div>
-  <q class="text-left"> {response} </q>
+  <q class="inline-block text-left lg:leading-5.5"> {response} </q>
 </article>

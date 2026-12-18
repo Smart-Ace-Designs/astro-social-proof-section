@@ -2,13 +2,15 @@
 import TestimonialCard from "@/components/TestimonialCard.astro";
 
 import testimonials from "@/data/testimonials";
+
+const staggerClasses = ["lg:self-start", "lg:self-center", "lg:self-end"];
 ---
 
 <section aria-label="Testimonials" class="md:col-span-2">
-  <ul class="grid grid-cols-1 gap-4 md:grid-cols-3">
+  <ul class="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-8">
     {
-      testimonials.map((item) => (
-        <li>
+      testimonials.map((item, index) => (
+        <li class:list={["h-full xl:h-4/5", staggerClasses[index % staggerClasses.length]]}>
           <TestimonialCard testimonial={item} />
         </li>
       ))
