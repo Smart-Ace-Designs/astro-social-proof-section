@@ -1,0 +1,17 @@
+---
+import TestimonialCard from "@/components/TestimonialCard.astro";
+
+import testimonials from "@/data/testimonials";
+---
+
+<section aria-label="Testimonials">
+  <ul class="grid grid-cols-1 gap-y-4">
+    {
+      testimonials.map((item) => (
+        <li>
+          <TestimonialCard testimonial={item} />
+        </li>
+      ))
+    }
+  </ul>
+</section>

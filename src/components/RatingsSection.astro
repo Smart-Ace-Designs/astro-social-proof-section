@@ -1,0 +1,17 @@
+---
+import RatingCard from "@/components/RatingCard.astro";
+
+import ratings from "@/data/ratings";
+---
+
+<section aria-label="Ratings" class="mb-13">
+  <ul class="space-y-1">
+    {
+      ratings.map((item) => (
+        <li>
+          <RatingCard rating={item} />
+        </li>
+      ))
+    }
+  </ul>
+</section>

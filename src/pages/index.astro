@@ -1,10 +1,9 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
-import RatingCard from "@/components/RatingCard.astro";
-import TestimonialCard from "@/components/TestimonialCard.astro";
 
-import ratings from "@/data/ratings";
-import testimonials from "@/data/testimonials";
+import HeroSection from "@/components/HeroSection.astro";
+import RatingsSection from "@/components/RatingsSection.astro";
+import TestimonialsSection from "@/components/TestimonialsSection.astro";
 ---
 
 <MainLayout
@@ -12,43 +11,8 @@ import testimonials from "@/data/testimonials";
   description="A social proof section challenge from Frontend Mentor."
 >
   <main class="px-8 py-21 text-center">
-    <section class="mb-10">
-      <h1
-        class="mb-5.5 text-[2.6rem] leading-8 font-bold tracking-tighter text-theme-very-dark-magenta"
-      >
-        10,000+ of our users love our products.
-      </h1>
-
-      <p
-        class="text-[1.1875rem] leading-6.25 font-medium tracking-[-1px] text-theme-dark-grayish-magenta"
-      >
-        We only provide great products combined with excellent customer service. See what our
-        satisfied customers are saying about our services.
-      </p>
-    </section>
-
-    <section aria-label="Ratings" class="mb-13">
-      <ul class="space-y-1">
-        {
-          ratings.map((item) => (
-            <li>
-              <RatingCard rating={item} />
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-
-    <section aria-label="Testimonials">
-      <ul class="grid grid-cols-1 gap-y-4">
-        {
-          testimonials.map((item) => (
-            <li>
-              <TestimonialCard testimonial={item} />
-            </li>
-          ))
-        }
-      </ul>
-    </section>
+    <HeroSection />
+    <RatingsSection />
+    <TestimonialsSection />
   </main>
 </MainLayout>
