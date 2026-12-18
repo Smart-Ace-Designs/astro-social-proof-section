@@ -10,7 +10,7 @@ const staggerClasses = ["lg:self-start", "lg:self-center", "lg:self-end"];
   <ul class="flex h-full flex-col gap-y-1 md:justify-center md:gap-y-4">
     {
       ratings.map((item, index) => (
-        <li class:list={["w-full lg:w-5/6", staggerClasses[index % staggerClasses.length]]}>
+        <li class:list={["w-full lg:w-4/5", staggerClasses[index % staggerClasses.length]]}>
           <RatingCard rating={item} />
         </li>
       ))
